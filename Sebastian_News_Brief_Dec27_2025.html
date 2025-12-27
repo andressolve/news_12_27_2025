@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekend News Brief - Week Ending December 27, 2025</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --navy: #1a365d;
+            --blue: #2c5282;
+            --light-blue: #ebf8ff;
+            --green: #276749;
+            --red: #c53030;
+            --gold: #d69e2e;
+            --gray: #4a5568;
+            --light-gray: #f7fafc;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            color: var(--gray);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Crimson Pro', serif;
+            color: var(--navy);
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+            border-radius: 16px;
+            margin-bottom: 30px;
+            color: white;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 8px;
+        }
+        
+        header .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--light-blue);
+        }
+        
+        .tldr-box {
+            background: #fffbeb;
+            border-left: 4px solid var(--gold);
+            padding: 20px;
+            border-radius: 0 12px 12px 0;
+        }
+        
+        .tldr-box h3 {
+            color: var(--gold);
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+        }
+        
+        .tldr-box ul {
+            list-style: none;
+        }
+        
+        .tldr-box li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(214, 158, 46, 0.2);
+        }
+        
+        .tldr-box li:last-child {
+            border-bottom: none;
+        }
+        
+        .stock-card {
+            background: var(--light-gray);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .stock-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        .stock-ticker {
+            font-size: 1.8rem;
+            font-weight: 700;
+            font-family: 'Crimson Pro', serif;
+        }
+        
+        .stock-name {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .stock-price {
+            text-align: right;
+        }
+        
+        .stock-price .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .stock-price .change {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .positive { color: var(--green); }
+        .negative { color: var(--red); }
+        
+        .chart-container {
+            height: 200px;
+            margin: 16px 0;
+        }
+        
+        .news-bullets {
+            margin-top: 16px;
+        }
+        
+        .news-bullet {
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            background: white;
+        }
+        
+        .news-bullet .label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+        
+        .label-big-news { background: #fed7d7; color: var(--red); }
+        .label-numbers { background: #c6f6d5; color: var(--green); }
+        .label-watch { background: #bee3f8; color: var(--blue); }
+        .label-risk { background: #feebc8; color: #c05621; }
+        
+        .explain-box {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 16px 0;
+        }
+        
+        .explain-box h4 {
+            color: var(--gold);
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+        
+        .analogy-box {
+            background: linear-gradient(135deg, #e9d8fd 0%, #d6bcfa 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 16px 0;
+        }
+        
+        .analogy-box h4 {
+            color: #6b46c1;
+            margin-bottom: 8px;
+        }
+        
+        .world-news-card {
+            background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 16px 0;
+        }
+        
+        .world-news-card h4 {
+            color: var(--red);
+            margin-bottom: 8px;
+        }
+        
+        .watch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+        
+        .watch-item {
+            background: var(--light-blue);
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .watch-item .icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+        
+        .watch-item h4 {
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
+        
+        .watch-item p {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+        
+        .crypto-section {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 24px;
+        }
+        
+        .crypto-section h2 {
+            color: #f7931a;
+        }
+        
+        .btc-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #f7931a;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--gray);
+        }
+        
+        footer .quote {
+            font-style: italic;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--navy);
+        }
+        
+        .key-lesson {
+            background: var(--light-blue);
+            border-left: 4px solid var(--blue);
+            padding: 12px 16px;
+            margin: 12px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .key-lesson strong {
+            color: var(--blue);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Weekend News Brief</h1>
+            <p class="subtitle">Week Ending December 27, 2025</p>
+        </header>
+        
+        <!-- TL;DR Section -->
+        <div class="section">
+            <div class="tldr-box">
+                <h3>⚡ 30-Second Summary</h3>
+                <ul>
+                    <li>🟢 <strong>NVIDIA's $20B Power Move:</strong> Acquired Groq's AI inference tech and talent in their biggest deal ever</li>
+                    <li>📉 <strong>Bitcoin Battles $90K:</strong> BTC hovering around $87K with $1.7B in liquidation risks on either side</li>
+                    <li>🏛️ <strong>Fed's "Hawkish Cut":</strong> Cut rates to 3.5-3.75% but signaled only one more cut in 2026</li>
+                    <li>🚀 <strong>CRWV Rebounds:</strong> CoreWeave jumped ~20% after joining DOE's Genesis Mission</li>
+                    <li>🤖 <strong>Tesla Robotaxi Expands:</strong> App now available internationally, service expanding to more US cities</li>
+                    <li>🌍 <strong>Greenland Drama:</strong> Trump's envoy appointment sparks EU solidarity with Denmark</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Portfolio Section -->
+        <div class="section">
+            <h2>📈 Your Portfolio This Week</h2>
+            
+            <!-- NVDA -->
+            <div class="stock-card" style="border-left: 4px solid #76b900;">
+                <div class="stock-header">
+                    <div>
+                        <div class="stock-ticker" style="color: #76b900;">NVDA</div>
+                        <div class="stock-name">NVIDIA Corporation</div>
+                    </div>
+                    <div class="stock-price">
+                        <div class="price">$190.06</div>
+                        <div class="change positive">+11% last 6 days</div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="nvdaChart"></canvas>
+                </div>
+                <div class="news-bullets">
+                    <div class="news-bullet">
+                        <span class="label label-big-news">Big News</span>
+                        <p>NVIDIA announced a $20 billion deal to acquire Groq's AI inference technology and top executives. This is their largest acquisition ever, targeting leadership in AI inference—the "thinking" part of AI after training.</p>
+                    </div>
+                    <div class="news-bullet">
+                        <span class="label label-numbers">By the Numbers</span>
+                        <p>2024 revenue hit $130.5B (+114% YoY). Analysts have a "Strong Buy" with $252 target (+32% upside).</p>
+                    </div>
+                    <div class="news-bullet">
+                        <span class="label label-watch">What to Watch</span>
+                        <p>Reports suggest NVIDIA tested Intel's 18A chip process and walked away. H200 shipments to China may begin mid-February 2026.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CRWV -->
+            <div class="stock-card" style="border-left: 4px solid #3182ce;">
+                <div class="stock-header">
+                    <div>
+                        <div class="stock-ticker" style="color: #3182ce;">CRWV</div>
+                        <div class="stock-name">CoreWeave, Inc.</div>
+                    </div>
+                    <div class="stock-price">
+                        <div class="price">$75.98</div>
+                        <div class="change positive">+20% on Dec 19</div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="crwvChart"></canvas>
+                </div>
+                <div class="news-bullets">
+                    <div class="news-bullet">
+                        <span class="label label-big-news">Big News</span>
+                        <p>CoreWeave soared ~20% after joining the Department of Energy's "Genesis Mission"—a government initiative to accelerate scientific computing with AI infrastructure.</p>
+                    </div>
+                    <div class="news-bullet">
+                        <span class="label label-numbers">By the Numbers</span>
+                        <p>Q3 revenue surged 134% YoY to $1.4B. Backlog hit $55.6B (+271% YoY). Adjusted EBITDA doubled to $838M.</p>
+                    </div>
+                    <div class="news-bullet">
+                        <span class="label label-risk">Know the Risk</span>
+                        <p>Stock has fallen ~60% from its September highs. Concerns about high debt and data center delays persist. Famous short sellers have piled on concerns.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- NBIS -->
+            <div class="stock-card" style="border-left: 4px solid #805ad5;">
+                <div class="stock-header">
+                    <div>
+                        <div class="stock-ticker" style="color: #805ad5;">NBIS</div>
+                        <div class="stock-name">Nebius Group N.V.</div>
+                    </div>
+                    <div class="stock-price">
+                        <div class="price">$87.24</div>
+                        <div class="change positive">+209% YTD</div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="nbisChart"></canvas>
+                </div>
+                <div class="news-bullets">
+                    <div class="news-bullet">
+                        <span class="label label-big-news">Big News</span>
+                        <p>Nebius launched AI Cloud 3.1 with NVIDIA Blackwell Ultra infrastructure and new capacity management tools. The company targets 1GW of active GPU usage.</p>
+                    </div>
+                    <div class="news-bullet">
+                        <span class="label label-numbers">By the Numbers</span>
+                        <p>Core AI business grew 600%+ in 2024. Major contracts with Microsoft ($19.4B deal) and Meta (~$3B). Targeting $7-9B ARR by end of 2026.</p>
+                    </div>
+                    <div class="news-bullet">
+                        <span class="label label-watch">What to Watch</span>
+                        <p>Stock corrected 30% from October highs but analysts rate it "Strong Buy" with $157 target (+72% upside).</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- TSLA -->
+            <div class="stock-card" style="border-left: 4px solid #e53e3e;">
+                <div class="stock-header">
+                    <div>
+                        <div class="stock-ticker" style="color: #e53e3e;">TSLA</div>
+                        <div class="stock-name">Tesla, Inc.</div>
+                    </div>
+                    <div class="stock-price">
+                        <div class="price">$478.35</div>
+                        <div class="change positive">+70% YTD</div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="tslaChart"></canvas>
+                </div>
+                <div class="news-bullets">
+                    <div class="news-bullet">
+                        <span class="label label-big-news">Big News</span>
+                        <p>Tesla expanded Robotaxi app access internationally. The service has driven 550,000+ miles, mostly in Bay Area and Austin. Expansion planned for Miami, Houston, Las Vegas, Phoenix, and Dallas.</p>
+                    </div>
+                    <div class="news-bullet">
+                        <span class="label label-numbers">By the Numbers</span>
+                        <p>Stock approaching all-time closing high of $479.86 (Dec 2024). Market cap near $1.5T. But core auto revenue grew only 6% in Q3.</p>
+                    </div>
+                    <div class="news-bullet">
+                        <span class="label label-risk">Know the Risk</span>
+                        <p>NHTSA opened a probe into Model 3 door release mechanisms. Analyst consensus target is $402 (below current price).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Crypto Section -->
+        <div class="section crypto-section">
+            <h2>₿ Crypto Corner</h2>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0;">
+                <div>
+                    <div class="btc-price">$87,506</div>
+                    <div style="color: #fc8181;">-1.67% (24h)</div>
+                </div>
+                <div style="text-align: right;">
+                    <div style="font-size: 0.9rem; opacity: 0.8;">All-Time High</div>
+                    <div style="font-size: 1.2rem;">~$108,000</div>
+                    <div style="color: #fc8181; font-size: 0.9rem;">-19% from ATH</div>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="btcChart"></canvas>
+            </div>
+            <div class="explain-box" style="background: rgba(255,255,255,0.1); color: white;">
+                <h4 style="color: #f7931a;">💡 Why Bitcoin is Stuck</h4>
+                <p>Bitcoin has been struggling to break $90K for weeks. Here's what's happening:</p>
+                <ul style="margin-top: 10px; padding-left: 20px;">
+                    <li><strong>Whale selling:</strong> Large holders have been taking profits</li>
+                    <li><strong>Mt. Gox liquidations:</strong> Old Bitcoin from the 2014 exchange collapse is being distributed</li>
+                    <li><strong>Holiday liquidity:</strong> Thin trading volumes during Christmas amplify moves</li>
+                    <li><strong>$1.7B in liquidation risk:</strong> If BTC breaks $87K or $90K sharply, leveraged traders get liquidated</li>
+                </ul>
+                <p style="margin-top: 10px;"><strong>The bigger picture:</strong> Visa officially declared crypto "mainstream" in 2025. ETFs and corporate treasuries now absorb more Bitcoin than miners produce. This is patient, sticky capital—not retail FOMO.</p>
+            </div>
+        </div>
+        
+        <!-- Fed/Economy Section -->
+        <div class="section">
+            <h2>🏛️ The Fed & Economy</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px;">
+                <div style="background: var(--light-blue); padding: 20px; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 2rem; font-weight: 700; color: var(--blue);">3.5-3.75%</div>
+                    <div style="font-size: 0.9rem; color: var(--gray);">Current Fed Rate</div>
+                </div>
+                <div style="background: var(--light-blue); padding: 20px; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 2rem; font-weight: 700; color: var(--green);">-0.25%</div>
+                    <div style="font-size: 0.9rem; color: var(--gray);">December Cut</div>
+                </div>
+                <div style="background: var(--light-blue); padding: 20px; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 2rem; font-weight: 700; color: var(--gold);">1</div>
+                    <div style="font-size: 0.9rem; color: var(--gray);">Cuts Expected in 2026</div>
+                </div>
+            </div>
+            
+            <div class="analogy-box">
+                <h4>🎮 Think of It Like a Video Game Difficulty Setting</h4>
+                <p>Interest rates are like the "difficulty setting" for the economy. Lower rates = Easy Mode (cheaper to borrow, companies grow faster). Higher rates = Hard Mode (expensive to borrow, slows things down).</p>
+                <p style="margin-top: 10px;">The Fed just turned the difficulty down slightly, but signaled: <strong>"Don't expect us to keep making it easier."</strong></p>
+            </div>
+            
+            <div class="explain-box">
+                <h4>📚 What's a "Hawkish Cut"?</h4>
+                <p><strong>Hawkish</strong> = Fed wants to fight inflation (like a hawk being aggressive)</p>
+                <p><strong>Dovish</strong> = Fed wants to help growth (like a dove being gentle)</p>
+                <p style="margin-top: 10px;">A "hawkish cut" means: <em>"We're cutting rates now, but don't expect many more."</em> The Fed is saying the economy is doing okay, inflation is still a bit high (2.8%), and they want to be careful. Three members actually voted against the cut!</p>
+            </div>
+            
+            <div class="key-lesson">
+                <strong>Key Lesson:</strong> Markets don't just react to what happens—they react to what they <em>expected</em> to happen. The Fed cut rates as expected, but the signal of fewer future cuts disappointed some investors.
+            </div>
+        </div>
+        
+        <!-- AI Industry Section -->
+        <div class="section">
+            <h2>🤖 AI Industry Updates</h2>
+            
+            <div class="news-bullet" style="background: var(--light-gray); margin-bottom: 16px;">
+                <h4 style="color: var(--navy); margin-bottom: 8px;">NVIDIA + Groq = AI Inference Powerhouse</h4>
+                <p>NVIDIA's $20B Groq deal isn't just about buying a company—it's about dominating "inference" (when AI actually thinks and responds, vs. "training" which is teaching the AI). Groq's custom chips are optimized for speed, making AI responses faster.</p>
+            </div>
+            
+            <div class="news-bullet" style="background: var(--light-gray); margin-bottom: 16px;">
+                <h4 style="color: var(--navy); margin-bottom: 8px;">Google's Year of Breakthroughs</h4>
+                <p>Google released Gemini 3 and Gemini 3 Flash in 2025. They also launched "Nano Banana Pro" for AI image generation. The theme? AI is moving from just "thinking" to "acting"—agentic AI that can do tasks, not just answer questions.</p>
+            </div>
+            
+            <div class="news-bullet" style="background: var(--light-gray); margin-bottom: 16px;">
+                <h4 style="color: var(--navy); margin-bottom: 8px;">AI Infrastructure Stocks Beat NVIDIA in 2025</h4>
+                <p>While NVIDIA rose nicely, other AI infrastructure plays outperformed: Lumentum (+372%), Celestica, Western Digital, Seagate, and Micron all more than tripled. Why? Data centers need more than chips—they need storage, cables, and memory.</p>
+            </div>
+            
+            <div class="news-bullet" style="background: var(--light-gray);">
+                <h4 style="color: var(--navy); margin-bottom: 8px;">Disney x OpenAI Deal</h4>
+                <p>Disney signed a deal with OpenAI to let users generate videos featuring 200+ Disney characters via Sora. This is huge for copyright and the future of AI-generated content.</p>
+            </div>
+        </div>
+        
+        <!-- World News Section -->
+        <div class="section">
+            <h2>🌍 World News That Matters</h2>
+            
+            <div class="world-news-card">
+                <h4>🇬🇱 The Greenland Situation</h4>
+                <p>President Trump appointed a special envoy for Greenland who said he'd work to make the island "part of the U.S." Denmark and Greenland reacted angrily: "Greenland belongs to the Greenlanders." EU President von der Leyen expressed "full solidarity" with Denmark.</p>
+                <div class="key-lesson" style="margin-top: 12px;">
+                    <strong>Why it matters for investors:</strong> Greenland has massive rare earth mineral deposits crucial for AI chips and green energy. Control over Arctic resources is becoming a geopolitical flashpoint. This adds uncertainty to supply chains.
+                </div>
+            </div>
+            
+            <div class="world-news-card" style="background: linear-gradient(135deg, #fffaf0 0%, #feebc8 100%);">
+                <h4 style="color: #c05621;">🇨🇳 The "Second China Shock"</h4>
+                <p>China is flooding Europe with cheap high-tech exports (EVs, machinery, solar) as its economy struggles domestically. Goldman Sachs upgraded China's GDP outlook but warned it could reduce GDP elsewhere. This is reshaping global trade dynamics.</p>
+                <div class="explain-box" style="margin: 12px 0;">
+                    <h4>📚 What is GDP?</h4>
+                    <p><strong>GDP (Gross Domestic Product)</strong> is the total value of everything a country produces in a year — all the goods sold, services provided, everything.</p>
+                    <p style="margin-top: 8px;">Think of it like a country's "annual income." If you added up every haircut, every car sold, every Netflix subscription, every house built — that's GDP.</p>
+                    <p style="margin-top: 8px;"><strong>Why it matters:</strong> When Goldman says China's exports could "reduce GDP elsewhere," they mean China making cheap stuff could put factories in Europe out of business, meaning less production (and jobs) in those countries.</p>
+                </div>
+                <div class="key-lesson" style="margin-top: 12px;">
+                    <strong>Why it matters for investors:</strong> Companies like Tesla face intensifying competition from Chinese EV makers. But it also means cheaper components for AI infrastructure builds.
+                </div>
+            </div>
+        </div>
+        
+        <!-- What to Watch Section -->
+        <div class="section">
+            <h2>👀 What to Watch This Week</h2>
+            <div class="watch-grid">
+                <div class="watch-item">
+                    <div class="icon">📅</div>
+                    <h4>New Year's Trading</h4>
+                    <p>Thin holiday volumes continue—expect volatility</p>
+                </div>
+                <div class="watch-item">
+                    <div class="icon">🏛️</div>
+                    <h4>Fed Chair Watch</h4>
+                    <p>Powell's term ends May 2026. Trump's pick matters.</p>
+                </div>
+                <div class="watch-item">
+                    <div class="icon">₿</div>
+                    <h4>Bitcoin $90K Level</h4>
+                    <p>Break above could trigger $400M in short liquidations</p>
+                </div>
+                <div class="watch-item">
+                    <div class="icon">📊</div>
+                    <h4>Q4 Earnings Preview</h4>
+                    <p>Earnings season starts mid-January</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer>
+            <div class="quote">"The stock market is a device for transferring money from the impatient to the patient."</div>
+            <div style="font-size: 0.9rem;">— Warren Buffett</div>
+            <p style="margin-top: 20px; font-size: 0.85rem; opacity: 0.8;">See you next week, Sebastian! 🚀</p>
+        </footer>
+    </div>
+    
+    <script>
+        const chartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { grid: { display: false } },
+                y: { grid: { color: '#e2e8f0' } }
+            }
+        };
+        
+        // NVDA Chart
+        new Chart(document.getElementById('nvdaChart'), {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    data: [171, 175, 182, 186, 189, 191, 190],
+                    borderColor: '#76b900',
+                    backgroundColor: 'rgba(118, 185, 0, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: chartOptions
+        });
+        
+        // CRWV Chart
+        new Chart(document.getElementById('crwvChart'), {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    data: [63, 65, 64, 77, 79, 78, 76],
+                    borderColor: '#3182ce',
+                    backgroundColor: 'rgba(49, 130, 206, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: chartOptions
+        });
+        
+        // NBIS Chart
+        new Chart(document.getElementById('nbisChart'), {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    data: [80, 83, 88, 91, 89, 88, 87],
+                    borderColor: '#805ad5',
+                    backgroundColor: 'rgba(128, 90, 213, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: chartOptions
+        });
+        
+        // TSLA Chart
+        new Chart(document.getElementById('tslaChart'), {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    data: [450, 458, 472, 481, 478, 480, 478],
+                    borderColor: '#e53e3e',
+                    backgroundColor: 'rgba(229, 62, 62, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: chartOptions
+        });
+        
+        // BTC Chart
+        new Chart(document.getElementById('btcChart'), {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    data: [92000, 90500, 89200, 88500, 87800, 88200, 87500],
+                    borderColor: '#f7931a',
+                    backgroundColor: 'rgba(247, 147, 26, 0.2)',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                ...chartOptions,
+                scales: {
+                    x: { grid: { display: false }, ticks: { color: '#fff' } },
+                    y: { grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#fff' } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
